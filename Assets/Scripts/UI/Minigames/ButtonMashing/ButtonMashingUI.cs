@@ -42,6 +42,8 @@ namespace GamePlay.Minigames.ButtonMashing
             int countdownTime = buttonMashingManager.CountdownTime;
             float gameTime = buttonMashingManager.GameTime;
             buttonMashingUI.SetActive(true);
+            buttonMashingResultUI.SetActive(false);
+            inGameCountdownText.gameObject.SetActive(false);
 
             // 開始前カウントダウンの表示
             startCountdownText.color = Color.red;
