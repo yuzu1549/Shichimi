@@ -58,6 +58,7 @@ namespace GamePlay.Minigames.WASDMashing
                     continue;
                 }
 
+                // 期待されるキーが押された場合、カウントを増やし、次のキーに進む
                 pressCount++;
                 wasdMashingUI.UpdateCount();
                 nextKeyIndex = (nextKeyIndex + 1) % keyOrder.Length;
