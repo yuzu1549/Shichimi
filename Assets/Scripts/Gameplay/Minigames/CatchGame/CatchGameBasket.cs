@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -6,7 +7,7 @@ namespace GamePlay.Minigames.CatchGame
     [RequireComponent(typeof(Rigidbody2D), typeof(BoxCollider2D), typeof(PlayerInput))]
     public class CatchGameBasket : MonoBehaviour
     {
-        private const float HorizontalLimit = 7.1f;
+        private const float HorizontalLimit = 5.15f;
         private const string BallTag = "CatchGameBall";
 
         [SerializeField, Min(0f)] private float moveSpeed = 8f;
@@ -14,6 +15,8 @@ namespace GamePlay.Minigames.CatchGame
         private Rigidbody2D body;
         private InputAction moveAction;
         private float horizontalInput;
+
+        public event Action<int> OnBallCaught;
 
         public int CaughtCount { get; private set; }
 
@@ -46,6 +49,7 @@ namespace GamePlay.Minigames.CatchGame
 
             ball.simulated = false;
             CaughtCount++;
+            OnBallCaught?.Invoke(CaughtCount);
             Destroy(ball.gameObject);
         }
     }
