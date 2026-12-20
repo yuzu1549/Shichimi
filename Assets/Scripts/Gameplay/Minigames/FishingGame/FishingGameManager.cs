@@ -8,6 +8,7 @@ public class FishingGameManager : MonoBehaviour
 {
     [SerializeField] private Button startButton;
     [SerializeField] private TMP_Text countdownText;
+    [SerializeField] private GameObject fishingArea;
 
     private bool isPlaying = false;
     private bool isCountingDown = false;
@@ -16,6 +17,9 @@ public class FishingGameManager : MonoBehaviour
     {
         startButton.gameObject.SetActive(true);
         countdownText.gameObject.SetActive(false);
+
+        // ゲーム開始前は枠を非表示
+        fishingArea.SetActive(false);
 
         startButton.onClick.AddListener(OnStartButton);
     }
@@ -37,7 +41,6 @@ public class FishingGameManager : MonoBehaviour
         startButton.gameObject.SetActive(false);
         countdownText.gameObject.SetActive(true);
 
-        // 3秒間のカウントダウン
         for (int i = 3; i > 0; i--)
         {
             countdownText.text = i.ToString();
@@ -45,7 +48,6 @@ public class FishingGameManager : MonoBehaviour
             yield return new WaitForSeconds(1f);
         }
 
-        // ゲーム開始の表示
         countdownText.text = "START!";
 
         yield return new WaitForSeconds(1f);
@@ -60,6 +62,9 @@ public class FishingGameManager : MonoBehaviour
     private void StartGame()
     {
         isPlaying = true;
+
+        // 魚釣りの枠を表示
+        fishingArea.SetActive(true);
 
         Debug.Log("魚釣りゲーム開始！");
     }
